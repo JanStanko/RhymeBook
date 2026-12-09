@@ -2,7 +2,7 @@
 //  Item.swift
 //  RhymeBook
 //
-//  Created by Viktor Pavlovic on 09.12.2026..
+//  Created by Jan Stanko on 09.12.2026..
 //
 
 import Foundation
