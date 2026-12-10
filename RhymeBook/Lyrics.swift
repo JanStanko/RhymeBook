@@ -26,4 +26,9 @@ class Lyrics{
         self.createdAt = Date.now
         self.updatedAt = Date.now
     }
+    
+    var displayTitle: String {
+        let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? "Untitled" : trimmed
+    }
 }

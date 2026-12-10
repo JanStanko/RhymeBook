@@ -10,10 +10,11 @@ import SwiftData
 
 struct ContentView: View {
     var body: some View {
-        Text("RhymeBook")
+        LyricListView()
     }
 }
 
 #Preview {
     ContentView()
+        .modelContainer(for: [Lyrics.self, SavedWord.self], inMemory: true)
 }
