@@ -12,7 +12,8 @@ import SwiftData
 struct RhymeBookApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            Lyrics.self,
+            SavedWord.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
