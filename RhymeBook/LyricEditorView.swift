@@ -1,8 +1,10 @@
 //
 //  LyricEditorView.swift
-//  RhymeBook
+//  RhymeBook - ISTE-454
 //
-//  Created by Jan Stanko (RIT Student) on 10.12.2026..
+//  Student:      Jan Stanko
+//  RIT username: js2694
+//  Date:         2026-12-10
 //
 
 

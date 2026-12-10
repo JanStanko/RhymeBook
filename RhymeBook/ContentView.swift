@@ -1,10 +1,11 @@
 //
 //  ContentView.swift
-//  RhymeBook
+//  RhymeBook - ISTE-454
 //
-//  Created by Jan Stanko on 09.12.2026..
+//  Student:      Jan Stanko
+//  RIT username: js2694
+//  Date:         2026-12-09
 //
-
 import SwiftUI
 import SwiftData
 
