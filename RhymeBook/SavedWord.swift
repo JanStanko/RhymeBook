@@ -9,6 +9,7 @@
 
 import SwiftData
 import Foundation
+import SwiftUI
 
 enum WordKind: String, CaseIterable, Identifiable{
     case rhyme
@@ -40,6 +41,14 @@ enum WordKind: String, CaseIterable, Identifiable{
             return "ml"
         }
     }
+    
+    var color: Color {
+        switch self {
+        case .rhyme: return .blue
+        case .nearRhyme: return .orange
+        case .meaning: return .mint
+        }
+    }
 }
 
 @Model
@@ -55,5 +64,9 @@ class SavedWord{
         self.kindName = kind.rawValue
         self.syllables = syllables
         self.savedAt = Date.now
+    }
+    
+    var kind: WordKind {
+        WordKind(rawValue: kindName) ?? .rhyme
     }
 }

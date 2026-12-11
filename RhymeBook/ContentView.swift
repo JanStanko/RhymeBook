@@ -18,6 +18,9 @@ struct ContentView: View {
             Tab("Finder", systemImage: "text.magnifyingglass"){
                 WordFinderView()
             }
+            Tab("Saved", systemImage: "bookmark"){
+                SavedWordsView()
+            }
         }
     }
 }

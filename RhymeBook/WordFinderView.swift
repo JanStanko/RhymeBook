@@ -10,13 +10,22 @@
 import SwiftUI
 
 struct WordFinderView: View {
-    @State private var searchText = ""
+    let onPick: ((DatamuseWord, WordKind) -> Void)?
+    
+    @Environment(\.dismiss) private var dismiss
+    
+    @State private var searchText: String
     @State private var results: [DatamuseWord] = []
     @State private var mode: WordKind = .rhyme
     @State private var searchedWord = ""
     @State private var isLoading = false
     @State private var isOffline = false
     @State private var errorMessage: String? = nil
+    
+    init(startWord: String = "", onPick: ((DatamuseWord, WordKind) -> Void)? = nil) {
+        self.onPick = onPick
+        _searchText = State(initialValue: startWord)
+    }
 
     var body: some View {
         NavigationStack {
@@ -24,7 +33,20 @@ struct WordFinderView: View {
                 ForEach(syllableCounts, id: \.self) { count in
                     Section(sectionTitle(for: count)) {
                         ForEach(results(withSyllables: count)) { result in
-                            Text(result.word)
+                            if onPick != nil {
+                                Button {
+                                    pick(result)
+                                } label: {
+                                    HStack {
+                                        Text(result.word)
+                                            .foregroundStyle(.primary)
+                                        Spacer()
+                                        Image(systemName: "plus.circle")
+                                    }
+                                }
+                            } else {
+                                Text(result.word)
+                            }
                         }
                     }
                 }
@@ -39,6 +61,13 @@ struct WordFinderView: View {
                         }
                     }
                     .pickerStyle(.segmented)
+                }
+                if onPick != nil {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Cancel") {
+                            dismiss()
+                        }
+                    }
                 }
             }
             .searchable(
@@ -56,6 +85,11 @@ struct WordFinderView: View {
                     Task {
                         await search()
                     }
+                }
+            }
+            .task {
+                if onPick != nil && !searchText.isEmpty && searchedWord.isEmpty {
+                    await search()
                 }
             }
             .overlay {
@@ -146,6 +180,11 @@ struct WordFinderView: View {
         }
 
         isLoading = false
+    }
+    
+    private func pick(_ result: DatamuseWord){
+        onPick?(result, mode)
+        dismiss()
     }
 }
 
