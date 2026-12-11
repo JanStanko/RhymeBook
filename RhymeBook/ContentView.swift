@@ -11,7 +11,14 @@ import SwiftData
 
 struct ContentView: View {
     var body: some View {
-        LyricListView()
+        TabView{
+            Tab("Lyrics", systemImage: "music.note.list"){
+                LyricListView()
+            }
+            Tab("Finder", systemImage: "text.magnifyingglass"){
+                WordFinderView()
+            }
+        }
     }
 }
 

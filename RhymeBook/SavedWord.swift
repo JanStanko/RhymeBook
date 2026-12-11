@@ -10,10 +10,36 @@
 import SwiftData
 import Foundation
 
-enum WordKind: String{
+enum WordKind: String, CaseIterable, Identifiable{
     case rhyme
     case nearRhyme
     case meaning
+    
+    var id: Self {
+            self
+        }
+
+    var title: String {
+        switch self {
+        case .rhyme:
+            return "Rhymes"
+        case .nearRhyme:
+            return "Near Rhymes"
+        case .meaning:
+            return "Meanings"
+        }
+    }
+    
+    var apiParameter: String {
+        switch self {
+        case .rhyme:
+            return "rel_rhy"
+        case .nearRhyme:
+            return "rel_nry"
+        case .meaning:
+            return "ml"
+        }
+    }
 }
 
 @Model
