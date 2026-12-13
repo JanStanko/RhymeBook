@@ -12,38 +12,69 @@ import SwiftData
 
 struct LyricListView: View {
     @Environment(\.modelContext) private var modelContext
-
     @Query(sort: \Lyrics.updatedAt, order: .reverse)
     private var lyrics: [Lyrics]
 
     @State private var searchText = ""
+    @State private var path: [Lyrics] = []
+    @State private var lyricToDelete: Lyrics? = nil
+    @State private var showDeleteConfirm = false
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 ForEach(filteredLyrics) { lyric in
-                    NavigationLink {
-                        LyricEditorView(lyric: lyric)
-                    } label: {
-                        VStack(alignment: .leading) {
-                            Text(lyric.displayTitle)
-                                .font(.headline)
-
-                            Text(lyric.updatedAt, style: .date)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                    NavigationLink(value: lyric) {
+                        LyricRow(lyric: lyric)
+                    }
+                    .swipeActions(edge: .trailing) {
+                        Button {
+                            lyricToDelete = lyric
+                            showDeleteConfirm = true
+                        } label: {
+                            Label("Delete", systemImage: "trash")
                         }
+                        .tint(.red)
                     }
                 }
-                .onDelete(perform: deleteLyrics)
             }
-            .navigationTitle("My Lyrics")
+            .listStyle(.plain)
+            .navigationTitle("Lyrics")
+            .navigationDestination(for: Lyrics.self) {
+                lyric in LyricEditorView(lyric: lyric)
+            }
             .searchable(text: $searchText, prompt: "Search lyrics")
+            .overlay {
+                if filteredLyrics.isEmpty {
+                    if searchText.isEmpty {
+                        ContentUnavailableView( "No lyrics yet", systemImage: "music.note", description: Text("Tap + to start writing your first lyric.")
+                        )
+                    } else {
+                        ContentUnavailableView.search(text: searchText)
+                    }
+                }
+            }
+            .alert("Delete this lyric?", isPresented: $showDeleteConfirm) {
+                Button("Delete", role: .destructive) {
+                    if let lyricToDelete {
+                        modelContext.delete(lyricToDelete)
+                    }
+
+                    lyricToDelete = nil
+                }
+
+                Button("Cancel", role: .cancel) {
+                    lyricToDelete = nil
+                }
+            } message: {
+                Text("\"\(lyricToDelete?.displayTitle ?? "")\" and its saved words will be deleted.")
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         let newLyric = Lyrics()
                         modelContext.insert(newLyric)
+                        path.append(newLyric)
                     } label: {
                         Label("Add Lyric", systemImage: "plus")
                     }
@@ -53,23 +84,44 @@ struct LyricListView: View {
     }
 
     private var filteredLyrics: [Lyrics] {
-        if searchText.isEmpty {
-            return lyrics
-        }
-
-        return lyrics.filter {
-            $0.title.localizedCaseInsensitiveContains(searchText) ||
-            $0.body.localizedCaseInsensitiveContains(searchText)
+        lyrics.filter {
+            lyric in searchText.isEmpty || lyric.title.localizedStandardContains(searchText) || lyric.body.localizedStandardContains(searchText)
         }
     }
+}
 
-    private func deleteLyrics(at offsets: IndexSet) {
-        for index in offsets {
-            modelContext.delete(filteredLyrics[index])
+struct LyricRow: View {
+    let lyric: Lyrics
+
+    private var firstLine: String {
+        let lines = lyric.body.components(separatedBy: "\n")
+
+        for line in lines {
+            if !line.trimmingCharacters(in: .whitespaces).isEmpty {
+                return line
+            }
+        }
+        return "No text yet"
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(lyric.displayTitle)
+                .font(.headline)
+
+            Text(firstLine)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+
+            Text("Edited \(lyric.updatedAt.formatted(date: .abbreviated, time: .shortened))")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
     }
 }
 
 #Preview {
     LyricListView()
+        .modelContainer(for: [Lyrics.self, SavedWord.self], inMemory: true)
 }

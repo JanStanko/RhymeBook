@@ -8,6 +8,7 @@
 //
 
 import SwiftUI
+import Defaults
 
 struct WordFinderView: View {
     let onPick: ((DatamuseWord, WordKind) -> Void)?
@@ -16,7 +17,7 @@ struct WordFinderView: View {
     
     @State private var searchText: String
     @State private var results: [DatamuseWord] = []
-    @State private var mode: WordKind = .rhyme
+    @State private var mode: WordKind
     @State private var searchedWord = ""
     @State private var isLoading = false
     @State private var isOffline = false
@@ -25,6 +26,7 @@ struct WordFinderView: View {
     init(startWord: String = "", onPick: ((DatamuseWord, WordKind) -> Void)? = nil) {
         self.onPick = onPick
         _searchText = State(initialValue: startWord)
+        _mode = State(initialValue: WordKind(rawValue: Defaults[.finderMode]) ?? .rhyme)
     }
 
     var body: some View {
@@ -70,11 +72,7 @@ struct WordFinderView: View {
                     }
                 }
             }
-            .searchable(
-                text: $searchText,
-                placement: .navigationBarDrawer(displayMode: .always),
-                prompt: "Type a word"
-            )
+            .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Type a word")
             .onSubmit(of: .search) {
                 Task {
                     await search()
@@ -135,22 +133,13 @@ struct WordFinderView: View {
                 }
             }
         } else if let errorMessage {
-            ContentUnavailableView(
-                "Something went wrong",
-                systemImage: "exclamationmark.triangle",
-                description: Text(errorMessage)
+            ContentUnavailableView( "Something went wrong", systemImage: "exclamationmark.triangle", description: Text(errorMessage)
             )
         } else if searchedWord.isEmpty {
-            ContentUnavailableView(
-                "Find a word",
-                systemImage: "text.magnifyingglass",
-                description: Text("Type a word and tap search.")
+            ContentUnavailableView( "Find a word", systemImage: "text.magnifyingglass", description: Text("Type a word and tap search.")
             )
         } else if results.isEmpty {
-            ContentUnavailableView(
-                "No \(mode.title.lowercased())",
-                systemImage: "magnifyingglass",
-                description: Text("Datamuse found nothing for \"\(searchedWord)\".")
+            ContentUnavailableView( "No \(mode.title.lowercased())", systemImage: "magnifyingglass", description: Text("Datamuse found nothing for \"\(searchedWord)\".")
             )
         }
     }

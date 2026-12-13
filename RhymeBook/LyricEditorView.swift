@@ -10,11 +10,12 @@
 
 import SwiftUI
 import SwiftData
+import Defaults
 
 struct LyricEditorView: View {
     @Environment(\.modelContext) private var modelContext
     @Bindable var lyric: Lyrics
-    
+    @Default(.editorFontSize) private var editorFontSize
     @State private var showFinder = false
 
     private var lines: [String] {
@@ -42,17 +43,28 @@ struct LyricEditorView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 15) {
+        VStack(alignment: .leading, spacing: 8) {
             TextField("Title", text: $lyric.title)
-                .font(.headline)
-                .fontWeight(.semibold)
+                .font(.title2)
+                .bold()
+            
+            Divider()
 
             TextEditor(text: $lyric.body)
-                .scrollContentBackground(.hidden)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .font(.system(size: editorFontSize))
+                .overlay(alignment: .topLeading){
+                    if lyric.body.isEmpty {
+                        Text("Start writing...")
+                            .font(.system(size: editorFontSize))
+                            .foregroundStyle(.secondary)
+                            .padding(.top, 8)
+                            .padding(.leading, 5)
+                            .allowsHitTesting(false)
+                    }
+                }
 
             HStack {
-                Text("Words: \(lyric.wordCount)")
+                Text("Words: \(lyric.wordCount) words - \(lyric.lineCount) lines")
                 Spacer()
                 Text("\(lyric.words.count) saved words")
             }
@@ -70,10 +82,14 @@ struct LyricEditorView: View {
                     Label("Find rhymes", systemImage: "text.magnifyingglass")
                 }
             }
+            ToolbarItem(placement: .topBarTrailing) {
+                ShareLink(item: lyric.shareText, subject: Text(lyric.displayTitle)) {
+                    Label("Share", systemImage: "square.and.arrow.up")
+                }
+            }
         }
         .sheet(isPresented: $showFinder) {
-            WordFinderView(startWord: lastWordOfCurrentLine) { result, kind in
-                insertWord(result, kind: kind)
+            WordFinderView(startWord: lastWordOfCurrentLine) {result, kind in insertWord(result, kind: kind)
             }
         }
         .onChange(of: lyric.title) {
@@ -94,11 +110,7 @@ struct LyricEditorView: View {
             lyric.body = result.word
         }
         
-        let savedWord = SavedWord(
-            text: result.word,
-            kind: kind,
-            syllables: result.numSyllables ?? 0
-        )
+        let savedWord = SavedWord(text: result.word, kind: kind, syllables: result.numSyllables ?? 0)
 
         modelContext.insert(savedWord)
         savedWord.lyric = lyric

@@ -21,6 +21,9 @@ struct ContentView: View {
             Tab("Saved", systemImage: "bookmark"){
                 SavedWordsView()
             }
+            Tab("Settings", systemImage: "gear"){
+                SettingsView()
+            }
         }
     }
 }

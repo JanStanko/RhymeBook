@@ -20,7 +20,7 @@ class Lyrics{
     
     @Relationship(deleteRule: .cascade, inverse: \SavedWord.lyric)
     var words: [SavedWord] = []
-        
+    
     init( title: String = "", body: String = "") {
         self.id = UUID()
         self.title = title
@@ -31,10 +31,28 @@ class Lyrics{
     
     var displayTitle: String {
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? "Untitled" : trimmed
+        if trimmed.isEmpty {
+            return "Untitled"
+        }
+        return trimmed
     }
     
     var wordCount: Int {
         body.split{$0.isWhitespace}.count
+    }
+    
+    var lineCount: Int {
+        var count = 0
+
+        for line in body.components(separatedBy: "\n") {
+            if !line.trimmingCharacters(in: .whitespaces).isEmpty {
+                count += 1
+            }
+        }
+        return count
+    }
+    
+    var shareText: String {
+        "\(displayTitle)\n\n\(body)"
     }
 }

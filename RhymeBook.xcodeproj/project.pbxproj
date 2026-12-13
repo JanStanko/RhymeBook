@@ -6,6 +6,11 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		77E4BF3930CED2DB009F4B1C /* Defaults in Frameworks */ = {isa = PBXBuildFile; productRef = 77E4BF3830CED2DB009F4B1C /* Defaults */; };
+		77E4BF3B30CED2DB009F4B1C /* DefaultsMacros in Frameworks */ = {isa = PBXBuildFile; productRef = 77E4BF3A30CED2DB009F4B1C /* DefaultsMacros */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		7711E5EB30C9D7DB00B79BE6 /* RhymeBook.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RhymeBook.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -22,6 +27,8 @@
 		7711E5E830C9D7DB00B79BE6 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				77E4BF3930CED2DB009F4B1C /* Defaults in Frameworks */,
+				77E4BF3B30CED2DB009F4B1C /* DefaultsMacros in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -60,6 +67,10 @@
 				7711E5ED30C9D7DB00B79BE6 /* RhymeBook */,
 			);
 			name = RhymeBook;
+			packageProductDependencies = (
+				77E4BF3830CED2DB009F4B1C /* Defaults */,
+				77E4BF3A30CED2DB009F4B1C /* DefaultsMacros */,
+			);
 			productName = RhymeBook;
 			productReference = 7711E5EB30C9D7DB00B79BE6 /* RhymeBook.app */;
 			productType = "com.apple.product-type.application";
@@ -88,6 +99,9 @@
 			);
 			mainGroup = 7711E5E230C9D7DB00B79BE6;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				77E4BF3730CED2DB009F4B1C /* XCRemoteSwiftPackageReference "Defaults" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 7711E5EC30C9D7DB00B79BE6 /* Products */;
 			projectDirPath = "";
@@ -316,6 +330,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		77E4BF3730CED2DB009F4B1C /* XCRemoteSwiftPackageReference "Defaults" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/Defaults";
+			requirement = {
+				kind = exactVersion;
+				version = 9.0.9;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		77E4BF3830CED2DB009F4B1C /* Defaults */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 77E4BF3730CED2DB009F4B1C /* XCRemoteSwiftPackageReference "Defaults" */;
+			productName = Defaults;
+		};
+		77E4BF3A30CED2DB009F4B1C /* DefaultsMacros */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 77E4BF3730CED2DB009F4B1C /* XCRemoteSwiftPackageReference "Defaults" */;
+			productName = DefaultsMacros;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 7711E5E330C9D7DB00B79BE6 /* Project object */;
 	validationLevel = 1;
