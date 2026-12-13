@@ -33,4 +33,8 @@ class Lyrics{
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? "Untitled" : trimmed
     }
+    
+    var wordCount: Int {
+        body.split{$0.isWhitespace}.count
+    }
 }

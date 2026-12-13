@@ -52,7 +52,7 @@ struct LyricEditorView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             HStack {
-                Text("Words: \(wordCount)")
+                Text("Words: \(lyric.wordCount)")
                 Spacer()
                 Text("\(lyric.words.count) saved words")
             }
@@ -82,10 +82,6 @@ struct LyricEditorView: View {
         .onChange(of: lyric.body) {
             lyric.updatedAt = .now
         }
-    }
-
-    private var wordCount: Int {
-        lyric.body.split(whereSeparator: { $0.isWhitespace }).count
     }
     
     private func insertWord(_ result: DatamuseWord, kind: WordKind) {
