@@ -8,7 +8,6 @@
 //
 
 import SwiftData
-import Foundation
 import SwiftUI
 
 enum WordKind: String, CaseIterable, Identifiable{
@@ -16,29 +15,22 @@ enum WordKind: String, CaseIterable, Identifiable{
     case nearRhyme
     case meaning
     
-    var id: Self {
-            self
-        }
+    var id: Self {self}
 
     var title: String {
         switch self {
-        case .rhyme:
-            return "Rhymes"
-        case .nearRhyme:
-            return "Near Rhymes"
-        case .meaning:
-            return "Meanings"
+        case .rhyme: return "Rhymes"
+        case .nearRhyme: return "Near Rhymes"
+        case .meaning: return "Meanings"
         }
     }
     
+    // the Datamuse parameter for this search type
     var apiParameter: String {
         switch self {
-        case .rhyme:
-            return "rel_rhy"
-        case .nearRhyme:
-            return "rel_nry"
-        case .meaning:
-            return "ml"
+        case .rhyme: return "rel_rhy"
+        case .nearRhyme: return "rel_nry"
+        case .meaning: return "ml"
         }
     }
     
@@ -66,6 +58,7 @@ class SavedWord{
         self.savedAt = Date.now
     }
     
+    // turns the kind from text to enum
     var kind: WordKind {
         WordKind(rawValue: kindName) ?? .rhyme
     }

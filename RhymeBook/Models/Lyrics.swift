@@ -18,6 +18,7 @@ class Lyrics{
     var createdAt: Date
     var updatedAt: Date
     
+    //deleting a lyrics deletes the saved words
     @Relationship(deleteRule: .cascade, inverse: \SavedWord.lyric)
     var words: [SavedWord] = []
     
@@ -41,6 +42,7 @@ class Lyrics{
         body.split{$0.isWhitespace}.count
     }
     
+    // only lines with text are counted
     var lineCount: Int {
         var count = 0
 

@@ -11,6 +11,7 @@ import SwiftUI
 import Defaults
 
 struct WordFinderView: View {
+    //nil when the finde is opened from its tab
     let onPick: ((DatamuseWord, WordKind) -> Void)?
     
     @Environment(\.dismiss) private var dismiss
@@ -85,6 +86,7 @@ struct WordFinderView: View {
                     }
                 }
             }
+            //opened from the editor with  a word
             .task {
                 if onPick != nil && !searchText.isEmpty && searchedWord.isEmpty {
                     await search()
@@ -96,6 +98,7 @@ struct WordFinderView: View {
         }
     }
     
+    // every syllable count in results, smallest first
     private var syllableCounts: [Int] {
         Array(Set(results.map { $0.numSyllables ?? 0 })).sorted()
     }

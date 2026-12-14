@@ -10,6 +10,7 @@
 import SwiftUI
 import Defaults
 
+//keys for Defaults package, finder mode is saved as WordKind raw value
 extension Defaults.Keys {
     static let editorFontSize = Key<Double>("editorFontSize", default: 17)
     static let finderMode = Key<String>("finderMode", default: "rhyme")

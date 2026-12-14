@@ -9,6 +9,7 @@
 import SwiftUI
 import SwiftData
 
+// Different views
 struct ContentView: View {
     var body: some View {
         TabView{

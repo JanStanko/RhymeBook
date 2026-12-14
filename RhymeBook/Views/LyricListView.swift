@@ -72,6 +72,7 @@ struct LyricListView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
+                        // make new empty lyric, save and open
                         let newLyric = Lyrics()
                         modelContext.insert(newLyric)
                         path.append(newLyric)
@@ -82,7 +83,8 @@ struct LyricListView: View {
             }
         }
     }
-
+    
+    //shows all lyrics or only the ones with matching words or title
     private var filteredLyrics: [Lyrics] {
         lyrics.filter {
             lyric in searchText.isEmpty || lyric.title.localizedStandardContains(searchText) || lyric.body.localizedStandardContains(searchText)
@@ -107,7 +109,7 @@ struct LyricRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(lyric.displayTitle)
-                .font(.headline)
+                .font(.system(.headline, design: .serif))
 
             Text(firstLine)
                 .font(.subheadline)

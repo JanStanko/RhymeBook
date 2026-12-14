@@ -21,7 +21,8 @@ struct LyricEditorView: View {
     private var lines: [String] {
         lyric.body.components(separatedBy: "\n")
     }
-
+    
+    // last line that has text
     private var currentLineIndex: Int? {
         lines.lastIndex {
             !$0.trimmingCharacters(in: .whitespaces).isEmpty
@@ -45,13 +46,13 @@ struct LyricEditorView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             TextField("Title", text: $lyric.title)
-                .font(.title2)
+                .font(.system(.title2, design: .monospaced))
                 .bold()
             
             Divider()
 
             TextEditor(text: $lyric.body)
-                .font(.system(size: editorFontSize))
+                .font(.system(size: editorFontSize, design: .rounded))
                 .overlay(alignment: .topLeading){
                     if lyric.body.isEmpty {
                         Text("Start writing...")
@@ -64,7 +65,7 @@ struct LyricEditorView: View {
                 }
 
             HStack {
-                Text("Words: \(lyric.wordCount) words - \(lyric.lineCount) lines")
+                Text("\(lyric.wordCount) words - \(lyric.lineCount) lines")
                 Spacer()
                 Text("\(lyric.words.count) saved words")
             }
@@ -100,6 +101,7 @@ struct LyricEditorView: View {
         }
     }
     
+    //adds the word to end of current line and saves to lyrics
     private func insertWord(_ result: DatamuseWord, kind: WordKind) {
         var newLines = lines
 

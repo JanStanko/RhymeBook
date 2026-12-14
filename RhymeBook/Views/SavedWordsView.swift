@@ -15,7 +15,8 @@ struct SavedWordsView: View {
 
     @Query(sort: \SavedWord.savedAt, order: .reverse)
     private var savedWords: [SavedWord]
-
+    
+    // "all" or the raw value of WordKind
     @State private var filter = "all"
 
     private var shownWords: [SavedWord] {
@@ -66,7 +67,8 @@ struct SavedWordsView: View {
             .navigationTitle("Saved Words")
         }
     }
-
+    
+    //deletes the swiped words from the filtered list
     private func deleteWords(at offsets: IndexSet) {
         for index in offsets {
             modelContext.delete(shownWords[index])

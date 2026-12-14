@@ -20,14 +20,16 @@ struct DatamuseWord: Codable, Identifiable {
     }
 }
 
-
+// asks Datamuse for words and returns a list
 struct Datamuse {
     static func search(word: String, kind: WordKind) async throws -> [DatamuseWord] {
+        //builds the URL
         var components = URLComponents()
         components.scheme = "https"
         components.host = "api.datamuse.com"
         components.path = "/words"
-
+        
+        // md=s adds syllable counst, max = 50 limits the result
         components.queryItems = [
             URLQueryItem(name: kind.apiParameter, value: word),
             URLQueryItem(name: "md", value: "s"),
@@ -40,6 +42,7 @@ struct Datamuse {
 
         let (data, _) = try await URLSession.shared.data(from: url)
 
+        // turn JSON into DatamuseWord object
         return try JSONDecoder().decode([DatamuseWord].self, from: data)
     }
 }
